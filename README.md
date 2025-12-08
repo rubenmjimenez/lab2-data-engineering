@@ -35,7 +35,7 @@ En este lab se crea un pipeline que toma un fichero CSV (zona **RAW**) alojado e
 - Región: **West Europe**
 
 **Captura 1**: Resource Group creado.  
-`![Captura 1](/Captura1_Resource_Group_creado.png)`
+![Captura 1](/Captura1_Resource_Group_creado.png)
 
 ---
 
@@ -46,10 +46,10 @@ En este lab se crea un pipeline que toma un fichero CSV (zona **RAW**) alojado e
 - Crear contenedor: `raw` (Private)
 
 **Captura 2**: Hierarchical namespace = Enabled.  
-`![Captura 2](/Captura2_Creando_Storage_Account_DataLake_Gen2.png)`
+![Captura 2](/Captura2_Creando_Storage_Account_DataLake_Gen2.png)
 
 **Captura 3**: Contenedor `raw` creado.  
-`![Captura 3](/Captura3_Container_RAW_creado.png)`
+![Captura 3](/Captura3_Container_RAW_creado.png)
 
 ---
 
