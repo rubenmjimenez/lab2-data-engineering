@@ -11,7 +11,7 @@ En este lab se crea un pipeline que toma un fichero CSV (zona **RAW**) alojado e
 
 ---
 
-## Arquitectura (breve)
+## Arquitectura 
 - **Azure Storage Account (Gen2)** — contenedor `raw` con `employee_salaries.csv`.  
 - **Azure Data Factory (V2)** — orquestador del pipeline.  
 - **Azure SQL Database** — base destino con tabla `EmployeesClean`.  
@@ -27,7 +27,7 @@ En este lab se crea un pipeline que toma un fichero CSV (zona **RAW**) alojado e
 
 ---
 
-## Pasos realizados (detallado)
+## Pasos realizados 
 
 ### Paso 1 — Crear Resource Group
 - Nombre: `rg-lab2-dataengineering`  
@@ -105,19 +105,19 @@ Captura 7: Data Factory overview (ADF Studio).
 ### Paso 6 — Crear Linked Services (ADF Studio → Manage → Linked Services)
 
 6.1 Linked Service → Azure Data Lake Storage Gen2
-	•	Name: LS_datalake
-	•	Auth: Account Key (o Managed Identity)
-	•	Seleccionar la Storage Account creada.
+- Name: LS_datalake
+- Auth: Account Key (o Managed Identity)
+- Seleccionar la Storage Account creada.
 
 Captura 8: Linked Service LS_datalake configurado y test.
 ![Captura 8](/Captura8_Linked_Service_DataLake_Gen2.png)
 
 6.2 Linked Service → Azure SQL Database
-	•	Name: `LS_sql`
-	•	Server: `lab2-sqlserver-<siglas>.database.windows.net`
-	•	Database: `lab2sqldb`
-	•	Auth: SQL Authentication (sqladmin)
-	•	Test connection → Succeeded
+- Name: `LS_sql`
+- Server: `lab2-sqlserver-<siglas>.database.windows.net`
+- Database: `lab2sqldb`
+- Auth: SQL Authentication (sqladmin)
+- Test connection → Succeeded
 
 Captura 9: Linked Service LS_sql configurado y test OK.
 ![Captura 9](/Captura9_Linked_Service_Azure_SQL_Database.png)
@@ -138,27 +138,27 @@ Captura 10: Pipeline pl_raw_to_sql creado en el canvas.
 ### Paso 8 — Datasets y Copy Activity
 
 1. Dataset fuente (Data Lake Gen2 - CSV)
-	•	Tipo: Azure Data Lake Storage Gen2 (DelimitedText)
-	•	Linked service: LS_datalake
-	•	Ruta: /raw/employee_salaries.csv
-	•	Schema: id, name, department, salary
+- Tipo: Azure Data Lake Storage Gen2 (DelimitedText)
+- Linked service: LS_datalake
+- Ruta: /raw/employee_salaries.csv
+- Schema: id, name, department, salary
 
 Captura 11 (Source): configuración del dataset fuente.
 ![Captura 11](/Captura11_Soruce_config.png)
 
 2.	Dataset destino (Azure SQL Table)
-	•	Tipo: Azure SQL Database
-	•	Linked service: LS_sql
-	•	Tabla: EmployeesClean
+- Tipo: Azure SQL Database
+- Linked service: LS_sql
+- Tabla: EmployeesClean
 
 Captura 12 (Sink): configuración del dataset destino.
 ![Captura 12](/Captura12_Sink_config.png)
 
 3.	Copy Activity
-	•	Arrastra Copy Data dentro del pipeline.
-	•	Source → dataset CSV.
-	•	Sink → dataset SQL.
-	•	Mapping: auto-mapping o mapeo manual si lo prefieres.
+- Arrastra Copy Data dentro del pipeline.
+- Source → dataset CSV.
+- Sink → dataset SQL.
+- Mapping: auto-mapping o mapeo manual si lo prefieres.
 
 ⸻
 
@@ -186,9 +186,9 @@ Captura 14: Resultado de la consulta — datos cargados en EmployeesClean.
 ⸻
 
 Resultado final
-	•	Fichero RAW en Data Lake → tabla EmployeesClean en Azure SQL Database.
-	•	Pipeline pl_raw_to_sql automatiza ingesta y carga con ADF.
-	•	Validado con consultas SQL.
+- Fichero RAW en Data Lake → tabla EmployeesClean en Azure SQL Database.
+- Pipeline pl_raw_to_sql automatiza ingesta y carga con ADF.
+- Validado con consultas SQL.
 
 ⸻
 
