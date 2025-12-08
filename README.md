@@ -8,7 +8,6 @@ Laboratorio para portfolio técnico — documentado paso a paso con capturas.
 ## Resumen / objetivo
 En este lab se crea un pipeline que toma un fichero CSV (zona **RAW**) alojado en **Data Lake Gen2**, lo orquesta con **Azure Data Factory (ADF)** y lo carga en una tabla de **Azure SQL Database**. El objetivo es demostrar capacidad para diseñar y ejecutar una solución ETL/ELT en Azure: creación de recursos, configuración de Linked Services, datasets, pipeline con **Copy Activity**, ejecución y validación de datos.
 
-**Duración estimada:** 2–4 horas.
 
 ---
 
